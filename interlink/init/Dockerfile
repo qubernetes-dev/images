@@ -2,13 +2,16 @@ FROM golang:1.26-alpine AS builder
 ENV GOTOOLCHAIN=auto
 
 ARG INTERLINK_SLURM_PLUGIN_REPO=https://github.com/interlink-hq/interlink-slurm-plugin.git
-ARG INTERLINK_SLURM_PLUGIN_REF=main
+# Pinned commit, not a branch: see vk/Dockerfile for why. Bump deliberately -
+# re-check exitcode-regex.patch still applies before changing this.
+ARG INTERLINK_SLURM_PLUGIN_REF=7c5ed3f2fa328324425c31cee9f5d33ee965625c
 
 RUN apk add --no-cache git make bash
 
 WORKDIR /src
 
-RUN git clone --depth 1 --branch "${INTERLINK_SLURM_PLUGIN_REF}" "${INTERLINK_SLURM_PLUGIN_REPO}" interlink-slurm-plugin
+RUN git init interlink-slurm-plugin && cd interlink-slurm-plugin && git remote add origin "${INTERLINK_SLURM_PLUGIN_REPO}" \
+    && git fetch --depth 1 origin "${INTERLINK_SLURM_PLUGIN_REF}" && git checkout FETCH_HEAD
 
 WORKDIR /src/interlink-slurm-plugin
 
