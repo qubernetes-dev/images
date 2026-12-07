@@ -14,8 +14,8 @@ RUN git init interLink && cd interLink && git remote add origin "${INTERLINK_REP
     && git fetch --depth 1 origin "${INTERLINK_REF}" && git checkout FETCH_HEAD
 
 WORKDIR /src/interLink
-COPY namespace-scoping.patch /tmp/namespace-scoping.patch
-RUN git apply /tmp/namespace-scoping.patch
+COPY scope-informers-to-namespace.patch /tmp/scope-informers-to-namespace.patch
+RUN git apply /tmp/scope-informers-to-namespace.patch
 RUN make all && test -f bin/vk
 
 FROM alpine:3.19
