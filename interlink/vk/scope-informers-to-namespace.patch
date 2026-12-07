@@ -1,8 +1,6 @@
-diff --git a/cmd/virtual-kubelet/main.go b/cmd/virtual-kubelet/main.go
-index c3dc0011..549cedd5 100644
---- a/cmd/virtual-kubelet/main.go
-+++ b/cmd/virtual-kubelet/main.go
-@@ -420,7 +420,7 @@ func setupKubernetesClient(ctx context.Context) (*rest.Config, *kubernetes.Clien
+--- a/cmd/virtual-kubelet/main.go	2026-11-16 17:07:05.383630997 +0200
++++ b/cmd/virtual-kubelet/main.go	2026-11-16 17:07:05.385845761 +0200
+@@ -421,7 +421,7 @@
  }
  
  // setupInformers creates and starts the Kubernetes informers
@@ -11,7 +9,7 @@ index c3dc0011..549cedd5 100644
  	resync, err := time.ParseDuration("30s")
  	if err != nil {
  		log.G(ctx).Fatal(err)
-@@ -430,11 +430,13 @@ func setupInformers(ctx context.Context, localClient *kubernetes.Clientset, node
+@@ -431,11 +431,13 @@
  		localClient,
  		resync,
  		PodInformerFilter(nodeName),
@@ -25,9 +23,9 @@ index c3dc0011..549cedd5 100644
  	)
  
  	// stop signal for the informer
-@@ -543,7 +545,7 @@ func main() {
- 	eb := record.NewBroadcaster()
+@@ -547,7 +549,7 @@
  	EventRecorder := eb.NewRecorder(scheme.Scheme, v1.EventSource{Component: path.Join(cfg.NodeName, "pod-controller")})
+ 	nodeProvider.SetEventRecorder(EventRecorder)
  
 -	podInformerFactory, scmInformerFactory, stopper := setupInformers(ctx, localClient, cfg.NodeName)
 +	podInformerFactory, scmInformerFactory, stopper := setupInformers(ctx, localClient, cfg.NodeName, interLinkConfig.Namespace)
