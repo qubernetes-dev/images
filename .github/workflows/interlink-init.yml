@@ -65,9 +65,6 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-          build-args: |
-            INTERLINK_SLURM_PLUGIN_REPO=https://github.com/interlink-hq/interlink-slurm-plugin.git
-            INTERLINK_SLURM_PLUGIN_REF=main
 
       - name: Sign the published Docker image
         if: ${{ github.event_name != 'pull_request' }}
